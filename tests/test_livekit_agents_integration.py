@@ -260,7 +260,7 @@ def test_pinned_livekit_and_mcp_versions_are_exact() -> None:
     declaration = (EXAMPLE / "requirements-pinned.txt").read_text(encoding="utf-8")
 
     assert LIVEKIT_COMMIT in declaration
-    assert "mcp==1.28.1" in declaration
+    assert "mcp==1.30.0" in declaration
     assert not (EXAMPLE / "requirements.lock").exists()
 
 

@@ -75,6 +75,9 @@ metadata but never tagged; its changes ship in this tag.
   related). Dev-only `vite`, `semver`, and `source-map-js` advisories
   resolved with in-range updates. `npm audit` reports 0 vulnerabilities for
   both production and full trees.
+- Python dependencies bumped for pip-audit findings: PyJWT 2.13.0 to 2.15.0,
+  MCP SDK 1.28.1 to 1.30.0, anyio 4.13.0 to 4.14.2, certifi 2026.4.22 to
+  2026.10.18. The recorded LiveKit proof run used MCP SDK 1.28.1.
 
 ## [0.2.0-alpha.1] - 2026-07-12 (not tagged; shipped in 0.2.0-alpha.2)
 
