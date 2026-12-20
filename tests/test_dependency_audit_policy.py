@@ -79,6 +79,10 @@ FIXTURE_EXCEPTIONS = [
     for advisory_id, package, severity, affected_range in OBSERVED
 ]
 
+# Fixed "today" for gate runs so fixture exceptions never expire with the
+# wall clock. Tests that exercise expiry pass an explicit date.
+FIXTURE_TODAY = "2026-08-02"
+
 CLEAN = 0
 BLOCKED = 1
 UNUSABLE = 2
@@ -133,7 +137,12 @@ def _report(entries):
 
 
 def _run_gate(
-    tmp_path, payload, scope="production", lockfile=None, today=None, policy=None
+    tmp_path,
+    payload,
+    scope="production",
+    lockfile=None,
+    today=FIXTURE_TODAY,
+    policy=None,
 ):
     report = tmp_path / "audit.json"
     report.write_text(json.dumps(payload), encoding="utf-8")
@@ -196,7 +205,7 @@ def test_real_lockfile_versions_back_the_policy():
     """The repository policy is exception-free on the secure router graph."""
     lock = json.loads(LOCKFILE.read_text(encoding="utf-8"))
     assert _policy()["exceptions"] == []
-    assert lock["packages"]["node_modules/react-router"]["version"] == "8.3.0"
+    assert lock["packages"]["node_modules/react-router"]["version"] == "8.5.5"
     assert "node_modules/react-router-dom" not in lock["packages"]
 
 

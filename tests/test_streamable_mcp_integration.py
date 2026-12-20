@@ -896,7 +896,7 @@ def test_live_upstream_result_cannot_replace_gateway_identity(live_transport):
     assert result["_meta"] == {
         "io.modelcontextprotocol/serverInfo": {
             "name": "interlock-mcp-gateway",
-            "version": "0.2.0-alpha.1",
+            "version": "0.2.0-alpha.2",
         }
     }
     assert "untrusted-upstream" not in response.text

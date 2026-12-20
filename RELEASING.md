@@ -47,14 +47,14 @@ the merge is the deploy.
 Tag the merge commit on `main`, matching the changelog version, `v`-prefixed:
 
 ```bash
-git tag -a v0.2.0-alpha.1 -m "0.2.0-alpha.1"
-git push origin v0.2.0-alpha.1
+git tag -a v0.2.0-alpha.2 -m "0.2.0-alpha.2"
+git push origin v0.2.0-alpha.2
 ```
 
 ## 7. Build and label the image
 
 ```bash
-docker build -t interlock:v0.2.0-alpha.1 .
+docker build -t interlock:v0.2.0-alpha.2 .
 ```
 
 Push to a registry only if the release is meant for external consumption;

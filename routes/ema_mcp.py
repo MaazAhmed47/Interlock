@@ -624,7 +624,7 @@ def create_ema_router(
                     "capabilities": {"tools": {"listChanged": False}},
                     "serverInfo": {
                         "name": "interlock-experimental-ema-gateway",
-                        "version": "0.2.0-alpha.1",
+                        "version": "0.2.0-alpha.2",
                     },
                     "instructions": (
                         "Experimental Interlock gateway authorization. Inbound "

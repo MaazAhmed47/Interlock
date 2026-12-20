@@ -35,7 +35,7 @@ _PROTOCOL_VERSION = "2026-07-28"
 _PATH = "/mcp/stream/{server_id}"
 _MAX_BODY_BYTES = 256 * 1024
 _LIST_TTL_MS = 5_000
-_SERVER_INFO = {"name": "interlock-mcp-gateway", "version": "0.2.0-alpha.1"}
+_SERVER_INFO = {"name": "interlock-mcp-gateway", "version": "0.2.0-alpha.2"}
 _SERVER_CAPABILITIES = {"tools": {"listChanged": False}}
 
 

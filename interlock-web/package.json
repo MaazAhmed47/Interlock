@@ -1,6 +1,6 @@
 {
   "name": "interlock-web",
-  "version": "0.2.0-alpha.1",
+  "version": "0.2.0-alpha.2",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,7 +16,7 @@
     "lucide-react": "^0.441.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-router": "8.3.0"
+    "react-router": "8.5.5"
   },
   "devDependencies": {
     "@types/react": "19.2.18",

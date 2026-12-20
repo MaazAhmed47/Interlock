@@ -1,7 +1,7 @@
 # Roadmap
 
 Interlock is an MCP runtime trust layer for AI agents, currently at
-`0.2.0-alpha.1`. This document states plainly what works today, what the
+`0.2.0-alpha.2`. This document states plainly what works today, what the
 known limitations are, and what is planned. It exists so that anyone
 evaluating Interlock knows exactly where the boundaries are without having
 to discover them. No dates are attached to planned work; items ship when
