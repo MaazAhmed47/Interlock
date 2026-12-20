@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0-alpha.2] - 2026-12-21
+
+First tagged release since v0.1.0. `0.2.0-alpha.1` was prepared in source
+metadata but never tagged; its changes ship in this tag.
+
 ### Added
 
 - Optional self-hosted CI boundary-review gate: a read-only
@@ -57,8 +62,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   out-of-range value raises `config.ConfigurationError` at startup, before any
   database or network work, instead of silently substituting the default.
   Unset or empty still selects the documented default.
+- Release metadata aligned on `0.2.0-alpha.2` across Python, dashboard,
+  Helm, MCP server/client info, and SIEM event fields.
+- Dependency-audit policy tests pin a fixed evaluation date, so synthetic
+  fixture exceptions no longer start failing when the wall clock passes
+  their expiry.
 
-## [0.2.0-alpha.1] - 2026-07-12
+### Security
+
+- Dashboard `react-router` bumped from 8.3.0 to 8.5.5 to clear
+  high-severity advisories published after 8.3.0 (GHSA-2rq8-3rm6-2w8f and
+  related). Dev-only `vite`, `semver`, and `source-map-js` advisories
+  resolved with in-range updates. `npm audit` reports 0 vulnerabilities for
+  both production and full trees.
+- Python dependencies bumped for pip-audit findings: PyJWT 2.13.0 to 2.15.0,
+  MCP SDK 1.28.1 to 1.30.0, anyio 4.13.0 to 4.14.2, certifi 2026.4.22 to
+  2026.10.18. The recorded LiveKit proof run used MCP SDK 1.28.1.
+- Temporary pip-audit exceptions for CVE-2026-114603 and CVE-2026-126360
+  (opentelemetry-api 1.44.0). The package comes only from the LiveKit Agents
+  example, whose pinned commit caps it below 1.45; the fix requires the
+  LiveKit 1.9.x / MCP SDK 2.x migration. Not in the Interlock runtime or
+  Docker image. A test pins the exact exception set.
+
+## [0.2.0-alpha.1] - 2026-07-12 (not tagged; shipped in 0.2.0-alpha.2)
 
 Pre-release covering work since v0.1.0 (2026-05-30). Alpha status is
 deliberate: see `ROADMAP.md` for what is proven versus still missing.
@@ -161,6 +187,7 @@ First pilot-ready release.
 - Tamper-evident audit-log hash chain with `/audit/verify`.
 - React dashboard and landing page, Docker image, Helm chart.
 
-[Unreleased]: https://github.com/MaazAhmed47/Interlock/compare/v0.2.0-alpha.1...HEAD
-[0.2.0-alpha.1]: https://github.com/MaazAhmed47/Interlock/compare/v0.1.0...v0.2.0-alpha.1
+[Unreleased]: https://github.com/MaazAhmed47/Interlock/compare/v0.2.0-alpha.2...HEAD
+[0.2.0-alpha.2]: https://github.com/MaazAhmed47/Interlock/compare/v0.1.0...v0.2.0-alpha.2
+[0.2.0-alpha.1]: https://github.com/MaazAhmed47/Interlock/compare/v0.1.0...v0.2.0-alpha.2
 [0.1.0]: https://github.com/MaazAhmed47/Interlock/releases/tag/v0.1.0

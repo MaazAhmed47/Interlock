@@ -171,7 +171,7 @@ def build_splunk_event(result: ScanResult, api_key_prefix: str) -> dict:
 def build_elastic_event(result: ScanResult, api_key_prefix: str) -> dict:
     return {
         "@timestamp": datetime.now(timezone.utc).isoformat(),
-        "service": {"name": "interlock", "version": "0.2.0-alpha.1"},
+        "service": {"name": "interlock", "version": "0.2.0-alpha.2"},
         "event": {
             "category": "intrusion_detection",
             "type": "denied" if result.is_threat else "allowed",

@@ -98,7 +98,7 @@ This proof does not use LiveKit Cloud, audio/video transport, production data, a
 - LiveKit Agents source commit: `06c71f9c718e24a151630447755a9fa86851b389`
 - Python 3.12.9
 - LiveKit Agents 1.6.10, built from the exact commit above
-- MCP SDK 1.28.1; LiveKit source declares `mcp>=1.24.0,<2`
+- MCP SDK 1.30.0 (security bump; the recorded proof run used MCP SDK 1.28.1); LiveKit source declares `mcp>=1.24.0,<2`
 - Docker 29.6.2, build `dfc4efb`
 - Docker Compose v5.3.1
 

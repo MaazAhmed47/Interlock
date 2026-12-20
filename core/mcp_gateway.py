@@ -109,7 +109,7 @@ MCP_UPSTREAM_PROTOCOL_PROFILES = {
     MCP_UPSTREAM_LEGACY_PROFILE,
     MCP_UPSTREAM_2026_PROFILE,
 }
-_MCP_2026_CLIENT_INFO = {"name": "interlock", "version": "0.2.0-alpha.1"}
+_MCP_2026_CLIENT_INFO = {"name": "interlock", "version": "0.2.0-alpha.2"}
 _RESERVED_UPSTREAM_HEADERS = {
     "accept",
     "content-type",

@@ -9,7 +9,7 @@
 
 Interlock detects material MCP tool drift after approval, including effective-permission expansion that static manifest comparison can miss, quarantines the affected tool so that later gateway-mediated calls to that tool are held before upstream forwarding, and emits hash-chained evidence.
 
-Current source metadata is `0.2.0-alpha.1`. This identifies the source tree; it is not a published GitHub release. See [GitHub Releases](https://github.com/MaazAhmed47/Interlock/releases) for published artifacts.
+Latest pre-release: `v0.2.0-alpha.2`. See [GitHub Releases](https://github.com/MaazAhmed47/Interlock/releases) for published artifacts and the [changelog](CHANGELOG.md) for what changed.
 
 **Public origin:** https://getinterlock.dev
 
@@ -307,7 +307,7 @@ Now an agent calling `refund_user(amount=99999)` through `/mcp/call` is denied a
 
 ## Version and releases
 
-The current source metadata is `0.2.0-alpha.1` in `pyproject.toml`, `interlock-web/package.json`, and `helm/Chart.yaml`. That alpha identifier is not a formal GitHub release. Published artifacts, when available, are listed on [GitHub Releases](https://github.com/MaazAhmed47/Interlock/releases).
+The current source metadata is `0.2.0-alpha.2` in `pyproject.toml`, `interlock-web/package.json`, and `helm/Chart.yaml`, published as a GitHub pre-release tag `v0.2.0-alpha.2`. Published artifacts are listed on [GitHub Releases](https://github.com/MaazAhmed47/Interlock/releases).
 
 ---
 

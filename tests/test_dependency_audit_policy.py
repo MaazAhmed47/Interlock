@@ -79,6 +79,10 @@ FIXTURE_EXCEPTIONS = [
     for advisory_id, package, severity, affected_range in OBSERVED
 ]
 
+# Fixed "today" for gate runs so fixture exceptions never expire with the
+# wall clock. Tests that exercise expiry pass an explicit date.
+FIXTURE_TODAY = "2026-08-02"
+
 CLEAN = 0
 BLOCKED = 1
 UNUSABLE = 2
@@ -133,7 +137,12 @@ def _report(entries):
 
 
 def _run_gate(
-    tmp_path, payload, scope="production", lockfile=None, today=None, policy=None
+    tmp_path,
+    payload,
+    scope="production",
+    lockfile=None,
+    today=FIXTURE_TODAY,
+    policy=None,
 ):
     report = tmp_path / "audit.json"
     report.write_text(json.dumps(payload), encoding="utf-8")
@@ -196,7 +205,7 @@ def test_real_lockfile_versions_back_the_policy():
     """The repository policy is exception-free on the secure router graph."""
     lock = json.loads(LOCKFILE.read_text(encoding="utf-8"))
     assert _policy()["exceptions"] == []
-    assert lock["packages"]["node_modules/react-router"]["version"] == "8.3.0"
+    assert lock["packages"]["node_modules/react-router"]["version"] == "8.5.5"
     assert "node_modules/react-router-dom" not in lock["packages"]
 
 
@@ -1638,3 +1647,21 @@ def test_current_real_npm_reports_pass_advisory_graph_validation():
         declared = report["metadata"]["vulnerabilities"]["total"]
         assert declared == 0, f"{label}: expected a clean dependency graph"
         assert rows == [], f"{label}: clean report flattened unexpected advisories"
+
+
+def test_pip_audit_ignores_are_exactly_the_livekit_otel_exceptions():
+    """pip-audit ignores stay narrow: only the LiveKit example's OTel CVEs."""
+    import re
+
+    workflow = (ROOT / ".github" / "workflows" / "tests.yml").read_text(
+        encoding="utf-8"
+    )
+    ignored = re.findall(r"--ignore-vuln\s+(\S+)", workflow)
+    expected = ["CVE-2026-114603", "CVE-2026-126360"]
+    # Both the blocking audit and the JSON evidence run carry the same set.
+    assert ignored == expected * 2
+    pinned = (
+        ROOT / "examples" / "livekit_agents" / "requirements-pinned.txt"
+    ).read_text(encoding="utf-8")
+    # The exception is only justified while the pre-1.9 LiveKit pin holds.
+    assert "06c71f9c718e24a151630447755a9fa86851b389" in pinned

@@ -2,8 +2,8 @@ apiVersion: v2
 name: interlock
 description: MCP runtime trust layer for AI agents
 type: application
-version: 0.2.0-alpha.1
-appVersion: "0.2.0-alpha.1"
+version: 0.2.0-alpha.2
+appVersion: "0.2.0-alpha.2"
 icon: https://raw.githubusercontent.com/MaazAhmed47/Interlock/main/docs/assets/interlock-icon.svg
 keywords:
   - ai
