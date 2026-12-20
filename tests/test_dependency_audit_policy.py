@@ -1647,3 +1647,21 @@ def test_current_real_npm_reports_pass_advisory_graph_validation():
         declared = report["metadata"]["vulnerabilities"]["total"]
         assert declared == 0, f"{label}: expected a clean dependency graph"
         assert rows == [], f"{label}: clean report flattened unexpected advisories"
+
+
+def test_pip_audit_ignores_are_exactly_the_livekit_otel_exceptions():
+    """pip-audit ignores stay narrow: only the LiveKit example's OTel CVEs."""
+    import re
+
+    workflow = (ROOT / ".github" / "workflows" / "tests.yml").read_text(
+        encoding="utf-8"
+    )
+    ignored = re.findall(r"--ignore-vuln\s+(\S+)", workflow)
+    expected = ["CVE-2026-114603", "CVE-2026-126360"]
+    # Both the blocking audit and the JSON evidence run carry the same set.
+    assert ignored == expected * 2
+    pinned = (
+        ROOT / "examples" / "livekit_agents" / "requirements-pinned.txt"
+    ).read_text(encoding="utf-8")
+    # The exception is only justified while the pre-1.9 LiveKit pin holds.
+    assert "06c71f9c718e24a151630447755a9fa86851b389" in pinned

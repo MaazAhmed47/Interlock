@@ -78,6 +78,11 @@ metadata but never tagged; its changes ship in this tag.
 - Python dependencies bumped for pip-audit findings: PyJWT 2.13.0 to 2.15.0,
   MCP SDK 1.28.1 to 1.30.0, anyio 4.13.0 to 4.14.2, certifi 2026.4.22 to
   2026.10.18. The recorded LiveKit proof run used MCP SDK 1.28.1.
+- Temporary pip-audit exceptions for CVE-2026-114603 and CVE-2026-126360
+  (opentelemetry-api 1.44.0). The package comes only from the LiveKit Agents
+  example, whose pinned commit caps it below 1.45; the fix requires the
+  LiveKit 1.9.x / MCP SDK 2.x migration. Not in the Interlock runtime or
+  Docker image. A test pins the exact exception set.
 
 ## [0.2.0-alpha.1] - 2026-07-12 (not tagged; shipped in 0.2.0-alpha.2)
 

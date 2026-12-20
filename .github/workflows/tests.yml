@@ -446,13 +446,25 @@ jobs:
       - name: Audit Python dependencies (pip-audit, blocking)
         id: pip_audit
         if: always() && steps.source.outcome == 'success' && steps.source.outputs.verified == 'true'
-        run: pip-audit --progress-spinner off
+        # Narrow, temporary exceptions: CVE-2026-114603 and CVE-2026-126360 in
+        # opentelemetry-api 1.44.0. It is pulled in only by the LiveKit Agents
+        # example (examples/livekit_agents), whose pinned commit caps
+        # opentelemetry-api <1.45. The fix needs LiveKit Agents 1.9.x, which
+        # requires MCP SDK 2.x. Not part of the Interlock runtime or Docker
+        # image. Remove both ignores when the LiveKit integration migrates.
+        # tests/test_dependency_audit_policy.py pins this exact set.
+        run: >-
+          pip-audit --progress-spinner off
+          --ignore-vuln CVE-2026-114603
+          --ignore-vuln CVE-2026-126360
 
       - name: Record Python audit JSON
         id: pip_audit_json
         if: always() && steps.source.outcome == 'success' && steps.source.outputs.verified == 'true'
         run: >-
           pip-audit --progress-spinner off --format=json
+          --ignore-vuln CVE-2026-114603
+          --ignore-vuln CVE-2026-126360
           --output ${{ steps.source.outputs.evidence_dir }}/pip-audit-${{ steps.source.outputs.sha }}.json
 
       - name: Install frontend dependencies
